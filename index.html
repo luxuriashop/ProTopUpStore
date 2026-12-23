@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+  <title>ProTopUp - Instant BGMI UC & Free Fire Diamonds</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Automated Festive Background Canvas -->
+  <canvas id="festiveCanvas" aria-hidden="true"></canvas>
+
+  <!-- Automated Festive Top Banner -->
+  <div id="festiveBanner" class="festive-banner hidden">
+    <span id="festiveIcon">✨</span>
+    <span id="festiveText">Festive Season Special!</span>
+    <span id="festiveBadge" class="festive-pill">SPECIAL</span>
+  </div>
+
+  <!-- Header (No Cart Icon) -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Pro<span>TopUp</span></span>
+      </div>
+      <div class="nav-badge">Instant Automated Delivery</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <h1>Direct UID Top-Up <span>In Seconds</span></h1>
+      <p>Sirf Player ID daalo, pack select karo aur instant UC ya Diamonds pao. Koi password ya login ki zaroorat nahi!</p>
+    </section>
+
+    <!-- Step 1: Game Selector Tabs (With Custom Images) -->
+    <section class="card game-selector-card">
+      <div class="step-header">
+        <span class="step-num">1</span>
+        <h2>Select Game</h2>
+      </div>
+      <div class="game-tabs">
+        <button class="game-tab active" data-game="bgmi" onclick="switchGame('bgmi')">
+          <div class="game-icon-wrap">
+            <img src="images/bgmi.jpg" alt="BGMI" class="game-icon-img" />
+          </div>
+          <div class="game-tab-info">
+            <strong>BGMI</strong>
+            <small>UC Top-Up</small>
+          </div>
+        </button>
+        <button class="game-tab" data-game="freefire" onclick="switchGame('freefire')">
+          <div class="game-icon-wrap">
+            <img src="images/freefire.jpg" alt="Free Fire" class="game-icon-img" />
+          </div>
+          <div class="game-tab-info">
+            <strong>Free Fire</strong>
+            <small>Diamonds Top-Up</small>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 2: Enter User ID (UniPin Style, Normal Icon Only) -->
+    <section class="card">
+      <div class="step-header">
+        <span class="step-num">2</span>
+        <h2 id="uid-heading">Enter BGMI User ID</h2>
+      </div>
+      <div class="uid-box">
+        <div class="uid-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <input
+          type="text"
+          id="playerUid"
+          inputmode="numeric"
+          placeholder="Enter your Player ID (UID)"
+          autocomplete="off"
+        />
+      </div>
+      <p id="uid-error" class="error-text"></p>
+      <p class="uid-hint" id="uid-hint">Apne BGMI profile mein jakar left side se numeric Character ID copy karein.</p>
+    </section>
+
+    <!-- Step 3: Select Pack -->
+    <section class="card">
+      <div class="step-header">
+        <span class="step-num">3</span>
+        <h2 id="pack-heading">Select UC Pack</h2>
+      </div>
+
+      <div class="packs-grid" id="packsGrid"></div>
+
+      <!-- Direct Buy Action Bar -->
+      <div class="buy-bar">
+        <div class="selected-summary">
+          <small>Selected Pack</small>
+          <div id="selectedPackText">7700 UC + 500 Bonus UC — ₹3,800</div>
+        </div>
+        <button id="buyNowBtn" class="buy-btn" onclick="handleBuyNow()">
+          Buy Now →
+        </button>
+      </div>
+    </section>
+
+    <!-- Trust & Advantages Box -->
+    <section class="trust-section">
+      <h2 class="section-title">Why Gamers Trust Us?</h2>
+      <div class="trust-grid">
+        <div class="trust-card">
+          <div class="trust-icon">
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="22" fill="rgba(255, 165, 0, 0.14)" />
+              <path d="M26 10L14 26H24L22 38L34 22H24L26 10Z" fill="#FFA502" />
+            </svg>
+          </div>
+          <h3>Instant Delivery</h3>
+          <p>Payment hote hi minutes mein aapke UID par direct UC/Diamonds credit ho jaate hain.</p>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon">
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="22" fill="rgba(46, 213, 115, 0.14)" />
+              <path d="M24 10L12 15V24C12 31.5 17.2 38.2 24 40C30.8 38.2 36 31.5 36 24V15L24 10Z" fill="#2ED573" />
+              <path d="M19 24L22.5 27.5L29.5 20.5" stroke="#0B0E14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3>Safe & No Login</h3>
+          <p>Password ya Gmail bilkul nahi chahiye. Sirf UID daal kar aasani se top-up karein.</p>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon">
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="22" fill="rgba(55, 66, 250, 0.18)" />
+              <rect x="12" y="16" width="24" height="16" rx="4" fill="#5352ED" />
+              <circle cx="24" cy="24" r="4" fill="#FFFFFF" />
+            </svg>
+          </div>
+          <h3>Transparent Pricing</h3>
+          <p>Jo price card par dikh raha hai wahi pay karna hai—koi extra hidden charge nahi.</p>
+        </div>
+
+        <div class="trust-card">
+          <div class="trust-icon">
+            <svg width="36" height="36" viewBox="0 0 48 48" fill="none">
+              <circle cx="24" cy="24" r="22" fill="rgba(255, 71, 87, 0.14)" />
+              <path d="M24 12C17.4 12 12 16.9 12 23C12 25.6 13 28 14.7 29.8L13 36L19.6 33.9C21 34.3 22.5 34.5 24 34.5C30.6 34.5 36 29.6 36 23.5C36 17.4 30.6 12 24 12Z" fill="#FF4757" />
+              <circle cx="19" cy="23.5" r="1.8" fill="#fff" />
+              <circle cx="24" cy="23.5" r="1.8" fill="#fff" />
+              <circle cx="29" cy="23.5" r="1.8" fill="#fff" />
+            </svg>
+          </div>
+          <h3>24/7 Gamer Support</h3>
+          <p>Kabhi bhi koi dikkat aaye toh fast resolution aur genuine support hamesha available.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Fixed Hinglish Testimonials -->
+    <section class="testimonials-section">
+      <h2 class="section-title">Recent Happy Buyers</h2>
+      <div class="testimonials-grid">
+
+        <div class="testi-card">
+          <div class="testi-top">
+            <div class="testi-user">
+              <div class="avatar">R</div>
+              <div>
+                <strong>Rahul Verma</strong>
+                <div class="stars">★★★★★</div>
+              </div>
+            </div>
+            <span class="testi-time">10 min ago</span>
+          </div>
+          <p class="testi-msg">"Bhai BGMI ka 3800 wala best deal pack liya tha, payment ke 2 minute mein hi 7700 + 500 UC account mein aa gaye! Ekdum genuine store hai."</p>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-top">
+            <div class="testi-user">
+              <div class="avatar">A</div>
+              <div>
+                <strong>Aman Shaikh</strong>
+                <div class="stars">★★★★★</div>
+              </div>
+            </div>
+            <span class="testi-time">42 min ago</span>
+          </div>
+          <p class="testi-msg">"Free Fire diamonds ke liye pehli baar try kiya, sirf UID dala aur instant mil gaya. Koi login jhanjhat nahi, full trusted!"</p>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-top">
+            <div class="testi-user">
+              <div class="avatar">V</div>
+              <div>
+                <strong>Vicky Patil</strong>
+                <div class="stars">★★★★★</div>
+              </div>
+            </div>
+            <span class="testi-time">1 hour ago</span>
+          </div>
+          <p class="testi-msg">"Rate baki sab sites se bahut sasta hai. Maine 1900 wala pack liya aur bonus ke sath full UC receive hua. Squad ko bhi bata diya."</p>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-top">
+            <div class="testi-user">
+              <div class="avatar">S</div>
+              <div>
+                <strong>Sahil Khan</strong>
+                <div class="stars">★★★★★</div>
+              </div>
+            </div>
+            <span class="testi-time">3 hours ago</span>
+          </div>
+          <p class="testi-msg">"7500 wala BGMI pack liya X-Suit spin ke liye. Thoda darr lag raha tha pehle par delivery itni fast thi ki maza aa gaya bhai!"</p>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-top">
+            <div class="testi-user">
+              <div class="avatar">K</div>
+              <div>
+                <strong>Karan Joshi</strong>
+                <div class="stars">★★★★★</div>
+              </div>
+            </div>
+            <span class="testi-time">6 hours ago</span>
+          </div>
+          <p class="testi-msg">"Best service! Free Fire ka 3800 wala deal liya tha, 500 bonus diamonds extra mile. Ab se hamesha yahin se top-up karunga."</p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="footerYear">2026</span> ProTopUp Store. Direct UID Delivery for BGMI & Free Fire.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
